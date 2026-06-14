@@ -1,0 +1,41 @@
+# --- graphify PC-map output (maps private .claude / Odysseus files) ---
+graphify-out/
+*.graphify_*
+
+# --- local Claude / agent config ---
+.claude/
+.cursor/
+
+# --- Python ---
+**/.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Node / Electron ---
+**/node_modules/
+dist/
+build/
+out/
+*.log
+npm-debug.log*
+
+# --- workspace / scratch / generated artifacts ---
+workspace/
+*.tmp
+*.bak
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- secrets (belt-and-suspenders) ---
+.env
+.env.*
+*.pem
+*.key
+secrets.*

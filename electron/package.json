@@ -1,0 +1,23 @@
+{
+  "name": "industrial-design-ai",
+  "version": "0.1.0",
+  "description": "AI industrial design tool producing editable CAD SVG files",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.industrialdesign.ai",
+    "productName": "IndustrialDesignAI",
+    "files": ["main.js", "preload.js", "../frontend/**", "../backend/**"],
+    "extraResources": ["../backend/**"],
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg" },
+    "linux": { "target": "AppImage" }
+  }
+}
