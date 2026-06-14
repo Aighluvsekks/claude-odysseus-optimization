@@ -42,6 +42,20 @@ audited cross-folder bridges** and re-cluster, turning the islands into one navi
 | Largest connected component | 47.5% | **81.9%** |
 | Communities | ~1,007 | ~964 |
 
+### Before → after
+
+Community-aggregated maps (one dot per community, sized by member count). **Blue** =
+connected to the giant component, **orange** = isolated island. The two separate center
+clusters in *before* are the frontend and backend halves; the API-boundary fold merges
+them into one denser mass in *after*. The outer ring of orange singletons is genuinely
+isolated one- and two-file utilities that no honest bridge touches.
+
+| Before (45.7% in giant component) | After (81.9%) |
+|---|---|
+| ![before](assets/graph-before.png) | ![after](assets/graph-after.png) |
+
+Rendered by [`scripts/render_maps.py`](scripts/render_maps.py) (labels/paths omitted).
+
 See [`GRAPH_REPORT.md`](GRAPH_REPORT.md) for the post-optimization god nodes, surprising
 cross-folder connections, and suggested questions.
 
