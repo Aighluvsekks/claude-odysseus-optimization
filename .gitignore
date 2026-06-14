@@ -1,3 +1,12 @@
+# --- local Industrial Design app (kept on disk, NOT part of this artifacts repo) ---
+/backend/
+/frontend/
+/claude-plugin/
+/electron/
+/install.bat
+/start-web.bat
+/start.bat
+
 # --- graphify PC-map output (maps private .claude / Odysseus files) ---
 graphify-out/
 *.graphify_*
