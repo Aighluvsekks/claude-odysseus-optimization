@@ -18,6 +18,7 @@ ids = {n["id"] for n in nodes}
 
 def root(sf):
     s = (sf or "").replace("\\", "/").lower()
+    if "hermes-agent" in s or "/hermes/" in s: return "hermes"
     if "odysseus" in s: return "odysseus"
     if ".claude/" in s or s.startswith(".claude") or "/claude/" in s: return "claude"
     if "industrial design" in s or "ai project" in s: return "aiproject"
@@ -66,6 +67,13 @@ curated = [
     ("industrial_design_skill", "graphify_skill", "references", 0.55, "Both Claude Code skills"),
     ("industrial_design_skill", "readme_industrial_design", "references", 0.80, "Skill ships with this project"),
     ("claude_md_graphify_skill", "graphify_skill", "semantically_similar_to", 0.85, ""),
+    # ---- hermes-agent (4th codebase) cross-folder bridges ----
+    ("hermes__readme", "ark_readme", "semantically_similar_to", 0.82, "Both self-hosted agent runtimes: Hermes Agent vs ARK runtime kernel"),
+    ("hermes__agent_conversation_loop", "memory_project_odysseus_gpu_serve_odysseus", "semantically_similar_to", 0.72, "Hermes agent loop vs Odysseus Cookbook agent runtime"),
+    ("hermes__readme", "odysseus_skill", "semantically_similar_to", 0.68, "Hermes is a remote agent you talk to; Odysseus skill drives a remote agent runtime"),
+    ("hermes__agent_skill_bundles", "claude_skill_odysseus", "semantically_similar_to", 0.75, "Hermes skill system vs Claude Code agent skills - both file-based skill frameworks"),
+    ("hermes__agent_skill_bundles", "graphify_skill", "semantically_similar_to", 0.65, "Hermes self-created skills vs Claude Code /graphify skill"),
+    ("hermes__agent_memory_manager", "graphify_skill_knowledge_graph", "semantically_similar_to", 0.72, "Hermes persistent agent memory vs graphify persistent knowledge graph"),
 ]
 c_added = sum(add(*c) for c in curated)
 print(f"curated bridges added: {c_added}/{len(curated)}")

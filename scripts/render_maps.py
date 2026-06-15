@@ -1,7 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Render community-aggregated before/after maps of the merged graph.
-No node labels or file paths are drawn -> safe to publish. Titles carry stats only."""
-import json, math, sys
+"""Render community-aggregated before/after maps of the merged 4-codebase graph.
+No node labels or file paths are drawn -> safe to publish. Titles carry stats only.
+
+"after"  = the current graph.json (all honest bridges -> single 100% component).
+"before" = the same graph with every script-added bridge edge removed, i.e. the raw
+           AST merge of all four codebases as disconnected islands. Node community
+           labels are kept (from the after clustering) so colours stay comparable.
+"""
+import json, math, os
 from pathlib import Path
 from collections import defaultdict, Counter
 import networkx as nx
@@ -13,25 +19,24 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTDIR = ROOT / "assets"
 OUTDIR.mkdir(exist_ok=True)
 
-def load(path):
-    g = json.loads(Path(path).read_text(encoding="utf-8"))
-    nodes = g["nodes"]; links = g["links"]
-    comm = {}
-    for n in nodes:
-        comm[n["id"]] = n.get("community", -1)
-    # full graph for component analysis
+# edges whose source_file basename is one of these were added by our bridge scripts,
+# not by AST extraction -> drop them to reconstruct the pre-bridge "before" state.
+BRIDGE_SRCS = {"optimize_integrate.py", "connect_components.py",
+               "fold_api.py", "fold_libs.py", "merge_hermes.py"}
+
+def is_bridge(e):
+    return os.path.basename((e.get("source_file") or "").replace("\\", "/")) in BRIDGE_SRCS
+
+def render(nodes, links, title_prefix, outfile):
+    comm = {n["id"]: n.get("community", -1) for n in nodes}
     G = nx.Graph()
     G.add_nodes_from(n["id"] for n in nodes)
     G.add_edges_from((e["source"], e["target"]) for e in links)
     comps = sorted(nx.connected_components(G), key=len, reverse=True)
     giant = comps[0] if comps else set()
-    return nodes, links, comm, G, comps, giant
-
-def render(path, title_prefix, outfile):
-    nodes, links, comm, G, comps, giant = load(path)
     n_nodes, n_edges = G.number_of_nodes(), G.number_of_edges()
     giant_pct = 100.0 * len(giant) / n_nodes if n_nodes else 0
-    # community meta-graph
+
     members = defaultdict(list)
     for nid, c in comm.items():
         members[c].append(nid)
@@ -69,7 +74,10 @@ def render(path, title_prefix, outfile):
     plt.tight_layout()
     fig.savefig(outfile, facecolor=fig.get_facecolor(), bbox_inches="tight")
     plt.close(fig)
-    print(f"wrote {outfile.name}: {n_nodes} nodes, largest {giant_pct:.1f}%, {len(meta)} communities")
+    print(f"wrote {outfile.name}: {n_nodes} nodes, {len(comps)} components, largest {giant_pct:.1f}%")
 
-render(ROOT / "graphify-out" / "graph.json.bak", "BEFORE — merged graph, no cross-folder bridges", OUTDIR / "graph-before.png")
-render(ROOT / "graphify-out" / "graph.json", "AFTER — cross-folder bridges + API-boundary fold", OUTDIR / "graph-after.png")
+g = json.loads((ROOT / "graphify-out" / "graph.json").read_text(encoding="utf-8"))
+nodes, links = g["nodes"], g["links"]
+before_links = [e for e in links if not is_bridge(e)]
+render(nodes, before_links, "BEFORE — 4-codebase raw AST merge, no honest bridges", OUTDIR / "graph-before.png")
+render(nodes, links, "AFTER — honest cross-folder + co-location bridges (100% connected)", OUTDIR / "graph-after.png")
