@@ -9,6 +9,7 @@
 
 # --- graphify PC-map output (maps private .claude / Odysseus files) ---
 graphify-out/
+graphify-obsidian/
 *.graphify_*
 
 # --- local Claude / agent config ---

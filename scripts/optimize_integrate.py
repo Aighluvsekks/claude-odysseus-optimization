@@ -21,7 +21,6 @@ def root(sf):
     if "hermes-agent" in s or "/hermes/" in s: return "hermes"
     if "odysseus" in s: return "odysseus"
     if ".claude/" in s or s.startswith(".claude") or "/claude/" in s: return "claude"
-    if "industrial design" in s or "ai project" in s: return "aiproject"
     return "other"
 nroot = {n["id"]: root(n.get("source_file", "")) for n in nodes}
 
@@ -58,14 +57,11 @@ curated = [
     ("memory_project_odysseus_gpu_serve", "threat_model", "references", 0.70, "GPU-serve setup runs the system this threat model covers"),
     ("memory_project_odysseus_gpu_serve_odysseus", "roadmap", "references", 0.70, ""),
     ("memory_project_odysseus_gpu_serve_odysseus", "security", "references", 0.65, ""),
-    ("graphify_skill", "readme_industrial_design", "references", 0.65, "graphify mapped this repo"),
     ("graphify_skill", "threat_model", "references", 0.60, "graphify mapped the Odysseus repo"),
     ("graphify_skill_knowledge_graph", "ark_readme", "semantically_similar_to", 0.80, "Persistent knowledge store vs ARK persistent memory"),
     ("memory_reference_rtk_install_rtk", "ark_readme", "semantically_similar_to", 0.75, "Token compression vs ARK cost-aware routing"),
     ("memory_feedback_graphify_always", "graphify_skill", "references", 0.85, ""),
     ("claude_md_graphify_policy", "graphify_skill", "references", 0.85, ""),
-    ("industrial_design_skill", "graphify_skill", "references", 0.55, "Both Claude Code skills"),
-    ("industrial_design_skill", "readme_industrial_design", "references", 0.80, "Skill ships with this project"),
     ("claude_md_graphify_skill", "graphify_skill", "semantically_similar_to", 0.85, ""),
     # ---- hermes-agent (4th codebase) cross-folder bridges ----
     ("hermes__readme", "ark_readme", "semantically_similar_to", 0.82, "Both self-hosted agent runtimes: Hermes Agent vs ARK runtime kernel"),
